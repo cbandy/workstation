@@ -23,7 +23,6 @@ userSettings:
       - command(ssh)
       - command(sudo)
       - command(wget)
-      - read_file(~/.agents/.checkouts/)
       - read_file(~/.ssh/)
 
     ask:
@@ -93,6 +92,7 @@ userSettings:
       - command(rtk cargo build)
       - command(rtk cargo check)
       - command(rtk cargo clippy)
+      - command(rtk cargo fmt)
       - command(rtk cargo nextest)
       - command(rtk cargo test)
 

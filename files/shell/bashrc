@@ -12,6 +12,14 @@ then
 	exec "${SHELL}"
 fi
 
+for i in \
+	/etc/bashrc \
+	"${HOME}/.local/homebrew/etc/profile.d/bash_completion.sh" \
+	{/usr,~/.nix-profile}/*/git*/**/completion/git-*prompt* \
+	;
+do [[ -r "${i}" ]] && . "${i}"
+done; unset i
+
 [[ -r "${HOME}/.config/interactive" ]] && . "${HOME}/.config/interactive"
 
 HISTCONTROL=erasedups:ignoredups:ignorespace
@@ -31,14 +39,6 @@ case "${OSTYPE}" in
 	darwin*) export CLICOLOR=1 ;;
 	*) alias ls='ls --color=auto' ;;
 esac
-
-for i in \
-	/etc/bashrc \
-	"${HOME}/.local/homebrew/etc/profile.d/bash_completion.sh" \
-	{/usr,~/.nix-profile}/*/git*/**/completion/git-*prompt* \
-	;
-do [[ -r "${i}" ]] && . "${i}"
-done
 
 eval "$(cat \
 <(&> /dev/null command -v fzf && fzf --bash) \

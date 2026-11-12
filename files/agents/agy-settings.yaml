@@ -1,6 +1,5 @@
-# ~/.gemini/antigravity-cli/settings.json
-#
-# https://antigravity.google/docs/cli/settings
+# ~/.gemini/antigravity-cli/settings.json: https://antigravity.google/docs/cli/settings
+# $schema: https://antigravity.google/schemas/v1/settings.json
 
 allowNonWorkspaceAccess: true
 colorScheme: dark
@@ -9,6 +8,7 @@ enableTelemetry: false
 enforceHttpsUrls: true
 notifications: true
 remoteControlEnabled: true
+runningLightSpeed: slow
 showFeedbackSurvey: false
 verbosity: low
 
