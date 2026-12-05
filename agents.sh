@@ -74,16 +74,14 @@ case "${1:-}:${OS[distribution]:?}" in
 esac
 
 current=$(maybe rtk --version ||:)
-version='1.1.0'
+version='1.3.0'
 
 case "${current}" in "rtk ${version}") ;; *)
 	case "${OS[distribution]}" in
 		'macOS') install_packages 'rtk' ;;
 		*)
 			project='https://github.com/rtk-ai/rtk'
-			[[ "${OS[machine]}" == *aarch* ]] && build="${OS[machine]}-unknown-${OS[kernel],,}-gnu"
-			[[ "${OS[machine]}" != *aarch* ]] && build="${OS[machine]}-unknown-${OS[kernel],,}-musl"
-			build="rtk-${build}.tar.gz"
+			build="rtk-${OS[machine]}-unknown-${OS[kernel],,}-musl.tar.gz"
 
 			value=$(curl -fsSH 'Accept: application/vnd.github+json' "${project/github.com/api.github.com/repos}/releases/latest")
 			value=$(<<< "${value}" go run "${gojq}" -r ".tag_name, (.assets[] | select(.name == \"${build}\") | (.browser_download_url, .digest))")
@@ -112,11 +110,7 @@ then
 		"${HOME}/.gemini/antigravity-cli/settings.json" 'files/agents/agy-settings.yaml')
 	> "${HOME}/.gemini/antigravity-cli/settings.json" cat <<< "${value}"
 
-	# Link Antigravity "shared" skills
-	(
-		directory "${HOME}/.agents/skills" || return
-		cd "${HOME}/.gemini" && symlink skills '../.agents/skills'
-	)
+	# Antigravity already looks in ~/.agents/skills
 
 	silent command -v rtk && rtk init --global --agent antigravity
 fi
@@ -157,6 +151,8 @@ fi
 
 if silent command -v cursor-agent
 then
+	echo "🔧 Cursor CLI"
+
 	ensure_file "${HOME}/.cursor/cli-config.json"
 
 	value=$(go run "${gojq}" -sf 'files/agents/config.jq' --yaml-input \

@@ -155,17 +155,23 @@ userSettings:
 
       # Extracted source code from package managers
       - read_file(~/.cargo/registry/src/) # Rust/Cargo: https://doc.rust-lang.org/cargo/guide/cargo-home.html
-      - read_file(~/.pgrx/)               # Postgres
       - read_file(~/go/pkg/mod/)          # Go: https://go.dev/ref/mod#module-cache
 
       # System headers
       - read_file(~/.local/homebrew/include/)
       - read_file(/usr/include/)
 
-      # Package documentation sites
-      - read_url(doc.rust-lang.org/*)
-      - read_url(docs.rs/*)
-      - read_url(pkg.go.dev/*)
+      # Package documentation
+      - read_url(doc.rust-lang.org)
+      - read_url(docs.rs)
+      - read_url(pkg.go.dev)
 
-      # Agent documentation
-      - read_url(antigravity.google/docs/*)
+      # Local development
+      - read_file(~/.config/gh/)
+      - read_url(antigravity.google)
+      - read_url(api.github.com)
+      - write_file(~/.pgrx/)
+      # loopback, all ports
+      - read_url([::1])
+      - read_url(127.0.0.1)
+      - read_url(localhost)
